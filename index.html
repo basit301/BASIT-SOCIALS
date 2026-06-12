@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basit | Frontend Developer</title>
+    <meta name="description" content="Frontend Developer &middot; SaaS Landing Pages &middot; React, Tailwind, Framer">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap');
+
+        :root {
+            --bg-color: #f4f4f0;
+            --text-main: #000000;
+            --border-color: #000000;
+            --card-1: #ff90e8;
+            --card-2: #ffc900;
+            --card-3: #23a094;
+            --card-4: #90a8ed;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(#000 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 4rem 1.5rem;
+            line-height: 1.5;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            background: #fff;
+            padding: 2.5rem 2rem;
+            border: 3px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: 8px 8px 0px var(--border-color);
+            margin-bottom: 1rem;
+        }
+
+        .avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: var(--card-2);
+            color: var(--text-main);
+            font-size: 3.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            border: 3px solid var(--border-color);
+            box-shadow: 4px 4px 0px var(--border-color);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #fff;
+            padding: 0.4rem 0.8rem;
+            border: 2px solid var(--border-color);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            box-shadow: 3px 3px 0px var(--border-color);
+            transform: rotate(-2deg);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background-color: #22c55e;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.4; }
+            100% { opacity: 1; }
+        }
+
+        .section {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            color: var(--text-main);
+            font-weight: 700;
+            background: #fff;
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border: 2px solid var(--border-color);
+            box-shadow: 4px 4px 0px var(--border-color);
+            align-self: flex-start;
+            margin-bottom: 0.5rem;
+            transform: rotate(-2deg);
+        }
+
+        .link-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 1.25rem 1.5rem;
+            background: #fff;
+            border: 3px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            box-shadow: 6px 6px 0px var(--border-color);
+            transition: all 0.1s ease;
+            position: relative;
+        }
+
+        .link-card::after {
+            content: '→';
+            font-size: 1.5rem;
+            transition: transform 0.2s ease;
+        }
+
+        /* Fun colors for cards */
+        .card-pink { background: var(--card-1); }
+        .card-mint { background: var(--card-3); }
+        .card-blue { background: var(--card-4); }
+
+        .link-card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 9px 9px 0px var(--border-color);
+        }
+        
+        .link-card:hover::after {
+            transform: translateX(5px);
+        }
+
+        .link-card:active {
+            transform: translate(6px, 6px);
+            box-shadow: 0px 0px 0px var(--border-color);
+        }
+
+        .video-container {
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 3px solid var(--border-color);
+            background: #fff;
+            aspect-ratio: 16 / 9;
+            box-shadow: 8px 8px 0px var(--border-color);
+            position: relative;
+        }
+
+        .video-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 20px;
+            display: none;
+        }
+
+        .video-thumbnail {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+        
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            pointer-events: none;
+            transition: background 0.3s ease;
+            padding-left: 5px; /* Visual center for play icon */
+        }
+
+        .video-container:hover .play-button {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        /* Group cards together like iOS Settings app */
+        .section:nth-of-type(3) .section-title {
+            transform: rotate(3deg);
+            background: var(--card-2);
+        }
+
+        .section:nth-of-type(4) .section-title {
+            transform: rotate(-1deg);
+            background: var(--card-4);
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 2rem 1rem;
+            }
+            header {
+                padding: 1.5rem;
+            }
+            .avatar {
+                width: 90px;
+                height: 90px;
+                font-size: 2.5rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .link-card {
+                padding: 1rem;
+                font-size: 1.1rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="avatar">AB</div>
+            <h1>Basit</h1>
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                Open to work
+            </div>
+            <p class="tagline">Frontend Developer &middot; SaaS Landing Pages &middot; React, Tailwind, Framer</p>
+        </header>
+
+        <div class="section">
+            <div class="section-title" style="transform: rotate(2deg); background: var(--card-1);">📚 Free Resources</div>
+            <a href="https://conversionfucused.netlify.app" target="_blank" rel="noopener noreferrer" class="link-card" style="background: #000; color: #fff; box-shadow: 6px 6px 0px var(--card-2); border-color: #000;">
+                <span style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.6rem;">
+                    Conversion Playbook
+                    <span style="background: #ffc900; color: #000; padding: 0.15rem 0.5rem; border-radius: 20px; font-size: 0.8rem; font-weight: 800; border: 2px solid #000; transform: rotate(-5deg); box-shadow: 2px 2px 0px #000;">FREE</span>
+                </span>
+            </a>
+        </div>
+
+        <div class="section">
+            <div class="section-title">💼 Hire me</div>
+            <a href="https://www.upwork.com/freelancers/~01ba94f802800c833a?mp_source=share" target="_blank" rel="noopener noreferrer" class="link-card card-mint">Upwork</a>
+            <a href="https://www.fiverr.com/s/qDmkeQZ" target="_blank" rel="noopener noreferrer" class="link-card card-pink">Fiverr</a>
+            <a href="https://github.com/basit301" target="_blank" rel="noopener noreferrer" class="link-card">GitHub</a>
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 Follow</div>
+            <a href="https://x.com/basit_301" target="_blank" rel="noopener noreferrer" class="link-card">X (Twitter)</a>
+            <a href="https://www.linkedin.com/in/abdul-basit-190910308/" target="_blank" rel="noopener noreferrer" class="link-card card-blue">LinkedIn</a>
+            <a href="https://youtu.be/loChrbGs6PU?si=A14sBye91RPgcLby" target="_blank" rel="noopener noreferrer" class="link-card" style="background: #ff0000; color: #fff;">YouTube</a>
+        </div>
+
+        <div class="section">
+            <div class="section-title">🎬 Featured Video</div>
+            <div class="video-container" id="videoContainer">
+                <img src="WEB LAUNCH THUMBNAIL (1).jpeg" alt="Video Thumbnail" class="video-thumbnail" id="videoThumbnail">
+                <div class="play-button" id="playButton">▶</div>
+                <iframe id="youtubeIframe" src="" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title" style="transform: rotate(-2deg); background: var(--card-1);">📫 Contact</div>
+            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=web.launch.digitalagency@gmail.com&amp;su=Project&amp;body=Hi%20Basit%2C%20I%20found%20your%20link%20page%20and%20I%27d%20like%20to%20discuss%20a%20project%20with%20you." target="_blank" rel="noopener noreferrer" class="link-card card-mint">Email Me</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('videoContainer').addEventListener('click', function() {
+            var thumbnail = document.getElementById('videoThumbnail');
+            var playBtn = document.getElementById('playButton');
+            var iframe = document.getElementById('youtubeIframe');
+            
+            thumbnail.style.display = 'none';
+            playBtn.style.display = 'none';
+            
+            iframe.src = "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&controls=0";
+            iframe.style.display = 'block';
+        });
+    </script>
+</body>
+</html>
